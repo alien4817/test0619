@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>專屬體檢方案查詢</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .part-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .part-btn:active {
+            transform: scale(0.95);
+        }
+        .modal-open {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-slate-800 pb-12 transition-all">
+
+    <header class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6 shadow-md text-center">
+        <h1 class="text-3xl font-bold mb-2"><i class="fa-solid fa-hospital-user mr-3"></i>員榮高階健檢導覽系統</h1>
+        <p class="text-blue-100 text-sm md:text-base">精準醫療・守護健康｜請選擇您的需求，為您推薦最適合的專案</p>
+    </header>
+
+    <main class="container mx-auto max-w-6xl p-4 mt-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <section class="bg-white rounded-xl shadow-sm p-6 border border-slate-200">
+                <h2 class="text-lg font-bold text-slate-700 mb-4 border-b pb-2">
+                    <i class="fa-solid fa-child-reaching mr-2 text-blue-500"></i>依「器官部位」查詢
+                </h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="fetchData('頭腦部', this)" class="filter-btn part-btn bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg py-3 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-head-side-virus text-2xl"></i><span class="font-bold text-sm">頭腦部</span>
+                    </button>
+                    <button onclick="fetchData('心血管', this)" class="filter-btn part-btn bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg py-3 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-heart-pulse text-2xl"></i><span class="font-bold text-sm">心血管</span>
+                    </button>
+                    <button onclick="fetchData('肺部', this)" class="filter-btn part-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg py-3 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-lungs text-2xl"></i><span class="font-bold text-sm">肺部/胸腔</span>
+                    </button>
+                    <button onclick="fetchData('腸胃肝膽', this)" class="filter-btn part-btn bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-lg py-3 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-stomach text-2xl"></i><span class="font-bold text-sm">腸胃肝膽</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-xl shadow-sm p-6 border border-slate-200">
+                <h2 class="text-lg font-bold text-slate-700 mb-4 border-b pb-2">
+                    <i class="fa-solid fa-microscope mr-2 text-teal-500"></i>依「檢查儀器」查詢
+                </h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="fetchData('磁振造影(MRI)', this)" class="filter-btn part-btn bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 rounded-lg py-3 flex flex-col items-center justify-center gap-1 text-center px-1">
+                        <i class="fa-solid fa-magnet text-2xl"></i><span class="font-bold text-[13px] sm:text-sm">磁振造影(MRI)</span>
+                    </button>
+                    <button onclick="fetchData('電腦斷層(CT)', this)" class="filter-btn part-btn bg-cyan-50 hover:bg-cyan-100 text-cyan-700 border border-cyan-200 rounded-lg py-3 flex flex-col items-center justify-center gap-1 text-center px-1">
+                        <i class="fa-solid fa-compact-disc text-2xl"></i><span class="font-bold text-[13px] sm:text-sm">電腦斷層(CT)</span>
+                    </button>
+                    <button onclick="fetchData('無痛腸胃鏡', this)" class="filter-btn part-btn bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 rounded-lg py-3 flex flex-col items-center justify-center gap-1 text-center px-1">
+                        <i class="fa-solid fa-camera-retro text-2xl"></i><span class="font-bold text-[13px] sm:text-sm">無痛腸胃鏡</span>
+                    </button>
+                    <button onclick="fetchData('高階超音波', this)" class="filter-btn part-btn bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-lg py-3 flex flex-col items-center justify-center gap-1 text-center px-1">
+                        <i class="fa-solid fa-wave-square text-2xl"></i><span class="font-bold text-[13px] sm:text-sm">高階超音波</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-xl shadow-sm p-6 border border-slate-200 md:col-span-2 lg:col-span-1">
+                <h2 class="text-lg font-bold text-slate-700 mb-4 border-b pb-2">
+                    <i class="fa-solid fa-users mr-2 text-purple-500"></i>依「對象與需求」查詢
+                </h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="fetchData('全身高階', this)" class="filter-btn part-btn bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 rounded-lg py-3 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-crown text-2xl"></i><span class="font-bold text-sm">全身高階</span>
+                    </button>
+                    <button onclick="fetchData('父母/長輩', this)" class="filter-btn part-btn bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 rounded-lg py-3 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-hands-holding-child text-2xl"></i><span class="font-bold text-sm">父母/長輩健檢</span>
+                    </button>
+                    <button onclick="fetchData('基礎/小資', this)" class="filter-btn part-btn bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200 rounded-lg py-3 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-wallet text-2xl"></i><span class="font-bold text-sm">基礎保養/小資</span>
+                    </button>
+                    <button onclick="fetchData('特殊族群', this)" class="filter-btn part-btn bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 rounded-lg py-3 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-ring text-2xl"></i><span class="font-bold text-sm">婚前/孕前專案</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <div id="loadingIndicator" class="hidden flex flex-col items-center justify-center py-12">
+            <i class="fa-solid fa-circle-notch fa-spin text-5xl text-blue-500 mb-4"></i>
+            <p class="text-slate-500 font-bold mt-4">正在為您篩選最佳方案...</p>
+        </div>
+
+        <section id="resultContainer" class="hidden">
+            <div class="flex items-center justify-between mb-6 border-b-2 border-slate-200 pb-2">
+                <h2 class="text-2xl font-bold text-slate-800">
+                    <i class="fa-solid fa-clipboard-check mr-2 text-indigo-500"></i>為您推薦的專案
+                </h2>
+                <span id="resultCount" class="bg-indigo-100 text-indigo-800 text-sm font-bold px-3 py-1 rounded-full">共 0 筆</span>
+            </div>
+            <div id="resultCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+    </main>
+
+    <div id="imageModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex justify-center items-center p-4 opacity-0 transition-opacity duration-300" onclick="closeModal(event)">
+        <button onclick="closeModal(event)" class="absolute top-4 right-4 md:top-6 md:right-8 text-white text-4xl hover:text-rose-400 transition-colors z-50">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="relative max-w-5xl w-full max-h-[90vh] flex justify-center items-center">
+            <i id="modalLoading" class="fa-solid fa-spinner fa-spin absolute text-white text-5xl z-0"></i>
+            <img id="modalImage" src="" alt="完整方案照片" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl object-contain relative z-10 hidden" onload="document.getElementById('modalLoading').classList.add('hidden'); this.classList.remove('hidden');">
+        </div>
+    </div>
+
+    <script>
+        const mockDatabase = [
+            { tags: ['全身高階', '磁振造影(MRI)', '電腦斷層(CT)', '無痛腸胃鏡', '高階超音波'], projectName: '全身尊爵健檢方案', price: 'NT$ 82,400', items: ['全身腫瘤影像精密篩檢 (頭/頸/胸/腹/骨盆腔 MRI)', '心肺雙星：心臟冠狀動脈與低劑量肺部電腦斷層', '無痛胃鏡與大腸鏡檢查 (含靜脈麻醉及幽門桿菌測試)', '完整心臟功能檢查 (杜卜勒彩色心臟超音波、靜態心電圖)', '甲狀腺/腹部/骨盆腔高階超音波與全套癌症標記'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/193459.jpg' },
+            { tags: ['全身高階', '磁振造影(MRI)', '電腦斷層(CT)', '高階超音波'], projectName: '柏金健檢方案', price: 'NT$ 77,900', items: ['全身腫瘤影像精密篩檢 (頭/頸/胸/腹/骨盆腔 MRI)', '低劑量肺部電腦斷層 (LDCT，免顯影劑高解析)', '完整心臟功能檢查 (杜卜勒彩色心臟超音波、冠狀動脈鈣化分析)', '高階腹部/甲狀腺/骨盆腔彩色超音波', '全套心血管風險、發炎指數與腫瘤癌症標記抽血', 'INBODY(身體組成分析)'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/193458.jpg' },
+            { tags: ['全身高階', '頭腦部', '磁振造影(MRI)', '電腦斷層(CT)', '無痛腸胃鏡', '高階超音波'], projectName: '貴族方案', price: 'NT$ 59,700', items: ['單項部位磁振造影 MRI (頭部/上腹部/骨盆腔 三擇一)', '無痛胃鏡與大腸鏡檢查 (含靜脈麻醉與全大腸審視)', '低劑量肺部電腦斷層 (LDCT，早期肺癌篩檢)', '完整心臟功能檢查 (杜卜勒彩色心臟超音波、動脈硬化儀 ABI)', '高階腹部彩色超音波 (肝/膽/腎/脾/胰) 與基礎生化'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/193457.jpg' },
+            { tags: ['頭腦部', '心血管', '磁振造影(MRI)', '高階超音波'], projectName: '頭頸部專案', price: 'NT$ 23,400', items: ['頭頸部磁振造影 (MRI)', '頸部超音波 (評估頸動脈狹窄)', '甲狀腺功能', '肝膽腎功能', '貧血神經系統評估'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/197556.jpg' },
+            { tags: ['心血管', '無痛腸胃鏡', '電腦斷層(CT)'], projectName: '保心護肺專案', price: 'NT$ 26,900', items: ['胃鏡大腸鏡檢查', '完整心臟功能檢查 (杜卜勒彩色心臟超音波、運動心電圖)', 'ＡＩ肺部電腦斷層檢查(腫瘤）', '高階風險因子與發炎指數 (hs-CRP/同半胱胺酸)', '癌症檢查(大腸癌‘胰臟癌’攝護腺或乳癌)'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/197558.jpg' },
+            { tags: ['心血管', '高階超音波'], projectName: '護心專案', price: 'NT$ 9,500', items: ['完整心臟功能檢查 (杜卜勒彩色心臟超音波、運動心電圖)', '胸部Ｘ光攝影', '心血管相關血液與發炎指數檢查 (無輻射高階護心首選)', '基礎理學檢查與三高代謝症候群抽血評估'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/193445.jpg' },
+            { tags: ['肺部', '電腦斷層(CT)'], projectName: '護肺專案', price: 'NT$ 12,300', items: ['低劑量肺部電腦斷層 (LDCT，免顯影劑、高解析度)', '肝膽腎功能全面檢查', '肺癌專屬標記抽血 (CYFRA 21-1, NSE, SCC)', '數位胸部 X 光攝影 (正、側位雙向把關)'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/193444.jpg' },
+            { tags: ['腸胃肝膽', '電腦斷層(CT)', '高階超音波'], projectName: '小心肝專案', price: 'NT$ 21,300', items: ['腹部電腦斷層掃描 (含顯影劑，精準篩檢肝膽胰腫瘤)', '病毒性肝炎篩檢 (A/B/C型肝炎完整抗原及抗體檢查)', '高階腹部彩色超音波 (肝/膽/腎/脾/胰)', '肝臟深度功能分析檢查'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/197559.jpg' },
+            { tags: ['父母/長輩', '心血管', '腸胃肝膽', '無痛腸胃鏡', '電腦斷層(CT)', '高階超音波'], projectName: '寵愛媽咪專案', price: 'NT$ 36,900', items: ['胃鏡與大腸鏡檢查 (含靜脈麻醉與全大腸審視)', '肺部電腦斷層 與 冠狀動脈鈣化分析', '女性專屬癌症指數 (卵巢癌 CA125 / 乳癌 CA153)', '杜卜勒彩色心臟/乳房/骨盆腔超音波 與 雙能量骨質疏鬆檢測'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/193455.jpg' },
+            { tags: ['父母/長輩', '心血管', '腸胃肝膽', '無痛腸胃鏡', '電腦斷層(CT)', '高階超音波'], projectName: '寵愛父親專案', price: 'NT$ 36,900', items: ['無痛胃鏡與大腸鏡檢查 (含靜脈麻醉與全大腸審視)', '低劑量肺部電腦斷層 (LDCT) 與 冠狀動脈鈣化分析', '男性專屬癌症指數 (攝護腺癌 PSA)', '杜卜勒彩色心臟/攝護腺/腹部超音波 與 雙能量骨質疏鬆檢測'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/193456.jpg' },
+            { tags: ['父母/長輩', '心血管', '肺部', '電腦斷層(CT)'], projectName: '父親小資專案 (心/肺擇一)', price: 'NT$ 11,000起', items: ['影像學二擇一：心臟冠狀動脈鈣化分析 或 肺部電腦斷層', '男性攝護腺特異抗原 (PSA) 篩檢與全套常規血液檢查', 'INBODY 身體組成分析 (肌肉脂肪分佈與基礎代謝)', '心血管發炎指數評估與靜態心電圖'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/193453.jpg' },
+            { tags: ['父母/長輩', '腸胃肝膽', '高階超音波'], projectName: '母親小資專案', price: 'NT$ 7,800', items: ['雙重乳房篩檢：數位乳房攝影 ＋ 乳房彩色超音波', '女性基礎癌症篩檢 (CA125卵巢/CEA腸胃/AFP肝臟)', '碳十三胃幽門桿菌呼氣測試 (非侵入性胃部健康評估)', 'INBODY 身體組成分析與全套常規血液檢查'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/193454.jpg' },
+            { tags: ['基礎/小資', '心血管', '腸胃肝膽', '高階超音波'], projectName: '慢活方案', price: 'NT$ 15,500', items: ['完整心臟功能檢查 (杜卜勒彩色心臟超音波、動/靜態心電圖)', '動脈硬化檢測 (ABI) 與 心血管發炎指數/心肌酶', '高階腹部彩色超音波 (肝/膽/腎/脾/胰)', '肝腎功能、高階血脂分析與基礎生化抽血'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/193452.jpg' },
+            { tags: ['基礎/小資', '無痛腸胃鏡', '電腦斷層(CT)', '高階超音波'], projectName: '公務人員專案', price: 'NT$ 4,500', items: ['自選檢查三選一 (腹部超音波 / 幽門桿菌檢測 / 骨質密度 等)', '完整基礎理學檢查、視力聽力與心電圖', '甲狀腺與心臟血管指數', '肝腎功能檢查'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/195722.jpg' },
+            { tags: ['基礎/小資', '高階超音波'], projectName: '上班族健康方案', price: 'NT$ 8,800', items: ['各項基礎癌症篩檢 (肝癌/大腸癌/男攝護腺或女卵巢癌)', '高階腹部彩色超音波 (肝/膽/腎/脾/胰)', '靜態心電圖、肝腎功能與三高代謝症候群抽血', 'INBODY 身體組成分析 (精準掌握脂肪與肌肉比例)'], imageUrl: 'https://raw.githubusercontent.com/alien4817/fig-tab/main/Yr_physical/193451.jpg' },
+            { tags: ['特殊族群'], projectName: '婚前孕前專案 (男/女)', price: 'NT$ 2,300起', items: ['遺傳性疾病 (地中海型貧血) 與 傳染病 (梅毒/愛滋) 篩檢', '男性專屬：精液精蟲分析 (數量、活動力與型態)', '女性專屬：德國麻疹抗體、甲狀腺功能與子宮頸抹片', '男女雙方生育功能與生殖荷爾蒙評估'], imageUrl: '' }
+        ];
+
+        function fetchData(selectedTag, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('ring', 'ring-blue-500', 'ring-offset-2', 'shadow-md'));
+            if (btnElement) btnElement.classList.add('ring', 'ring-blue-500', 'ring-offset-2', 'shadow-md');
+
+            document.getElementById('resultContainer').classList.add('hidden');
+            document.getElementById('loadingIndicator').classList.remove('hidden');
+
+            setTimeout(() => {
+                const matchedData = mockDatabase.filter(data => data.tags.includes(selectedTag));
+                renderData(matchedData, selectedTag);
+            }, 500);
+        }
+
+        function renderData(dataArray, categoryName) {
+            document.getElementById('loadingIndicator').classList.add('hidden');
+            const resultContainer = document.getElementById('resultContainer');
+            const resultCards = document.getElementById('resultCards');
+
+            document.getElementById('resultCount').innerText = `符合「${categoryName}」共 ${dataArray.length} 個方案`;
+            resultCards.innerHTML = '';
+
+            if (dataArray.length === 0) {
+                resultCards.innerHTML = '<div class="col-span-full text-center p-10 bg-white rounded-xl shadow-sm"><p class="text-slate-500 text-lg">目前該分類暫無對應專案，請嘗試其他選項或洽詢櫃檯人員。</p></div>';
+            } else {
+                dataArray.forEach(data => {
+                    const tagsHtml = data.tags.map(tag => `<span class="text-xs font-bold text-indigo-600 bg-indigo-50 border border-indigo-100 px-2 py-1 rounded mr-2 mb-2 inline-block">${tag}</span>`).join('');
+                    const itemsHtml = data.items.map(item => `<li class="flex items-start gap-2 text-sm leading-relaxed"><i class="fa-solid fa-check text-green-500 mt-1"></i><span>${item}</span></li>`).join('');
+                    const imageSource = data.imageUrl && data.imageUrl.trim() !== ''
+                        ? data.imageUrl
+                        : 'https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80';
+
+                    resultCards.innerHTML += `
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
+                            <div class="h-48 overflow-hidden bg-slate-200 relative flex items-center justify-center cursor-pointer group" onclick="openModal('${data.imageUrl || ''}')">
+                                <img src="${imageSource}" alt="${data.projectName}" class="w-full h-full object-cover relative z-10 transition-transform duration-500 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 z-10 flex items-center justify-center">
+                                    <i class="fa-solid fa-magnifying-glass-plus text-white text-4xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 drop-shadow-lg"></i>
+                                </div>
+                                <div class="absolute top-0 right-0 bg-blue-600 text-white font-bold px-3 py-1 rounded-bl-lg text-sm shadow-md z-20">${data.price}</div>
+                            </div>
+                            <div class="p-5 flex-1 flex flex-col">
+                                <div class="mb-2">${tagsHtml}</div>
+                                <h3 class="text-xl font-bold text-slate-800 mb-3">${data.projectName}</h3>
+                                <ul class="text-slate-600 space-y-2 mb-6 flex-1">${itemsHtml}</ul>
+                                <a href="https://alien4817.github.io/selfpay/" target="_blank" class="w-full bg-blue-600 text-white hover:bg-blue-700 shadow-sm font-bold py-3 rounded-lg transition-colors flex justify-center items-center gap-2">
+                                    <i class="fa-solid fa-calendar-check"></i> 立刻預約諮詢
+                                </a>
+                                <p class="mt-3 block text-center text-xs text-slate-400">
+                                    <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>點擊上方圖片可放大查看
+                                </p>
+                            </div>
+                        </div>`;
+                });
+            }
+
+            resultContainer.classList.remove('hidden');
+            resultContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function openModal(imageUrl) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalLoading = document.getElementById('modalLoading');
+
+            modalImg.classList.add('hidden');
+            modalLoading.classList.remove('hidden');
+            modalImg.src = imageUrl && imageUrl.trim() !== ''
+                ? imageUrl
+                : 'https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80';
+
+            modal.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+
+        function closeModal(event) {
+            const modal = document.getElementById('imageModal');
+            if (event && event.target.id === 'modalImage') return;
+
+            modal.classList.add('opacity-0');
+            document.body.classList.remove('modal-open');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.getElementById('modalImage').src = '';
+            }, 300);
+        }
+    </script>
+</body>
+</html>
