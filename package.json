@@ -1,0 +1,25 @@
+{
+  "name": "test0619",
+  "version": "1.0.0",
+  "description": "此專案已提供 `index.html`，可直接部署到 GitHub Pages。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alien4817/test0619.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/alien4817/test0619/issues"
+  },
+  "homepage": "https://github.com/alien4817/test0619#readme",
+  "dependencies": {
+    "discord.js": "^14.26.3",
+    "dotenv": "^17.4.2"
+  }
+}
