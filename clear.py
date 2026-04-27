@@ -48,6 +48,16 @@ def group_by_size(files: List[Path]) -> Dict[int, List[Path]]:
     return size_map
 
 
+def has_chinese_filename(path: Path) -> bool:
+    """Return True if the filename contains CJK Unified Ideographs."""
+    return any("\u4e00" <= char <= "\u9fff" for char in path.name)
+
+
+def sort_duplicate_group(paths: List[Path]) -> List[Path]:
+    """Sort duplicates so files with Chinese filenames are kept first."""
+    return sorted(paths, key=lambda path: (not has_chinese_filename(path), str(path)))
+
+
 def find_duplicates(root: Path) -> List[List[Path]]:
     """Find duplicate files under a folder based on file content."""
     all_files = collect_files(root)
@@ -68,7 +78,7 @@ def find_duplicates(root: Path) -> List[List[Path]]:
 
         for same_hash_files in hash_map.values():
             if len(same_hash_files) > 1:
-                duplicate_groups.append(sorted(same_hash_files))
+                duplicate_groups.append(sort_duplicate_group(same_hash_files))
 
     return duplicate_groups
 
